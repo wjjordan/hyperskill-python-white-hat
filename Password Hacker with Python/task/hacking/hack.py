@@ -14,7 +14,7 @@ BUFFER_SIZE = 4096
 
 hostname, port, password = sys.argv[1:4]
 socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-socket.connect((hostname, port))
+socket.connect((hostname, int(port)))
 socket.send(password.encode())
 response = socket.recv(BUFFER_SIZE)
 print(response.decode())
