@@ -4,14 +4,14 @@ hyperskill_project:
   is_template_based: false
   use_ide: true
   environment: unittest
-update_date: "Thu, 01 Jan 1970 00:00:00 UTC"
+update_date: "Tue, 01 Dec 2026 04:28:14 UTC"
 stages:
   - id: 442
     step: 7216
-    is_completed: false
+    is_completed: true
   - id: 443
     step: 7217
-    is_completed: false
+    is_completed: true
   - id: 444
     step: 7218
     is_completed: false
