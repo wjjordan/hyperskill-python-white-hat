@@ -13,6 +13,13 @@
 #   2. Tries different passwords until it finds the correct one.
 #   3. Prints the password it found.
 
+# Stage 3
+# In this stage, you should write a program that:
+#   1. Parses the command line and gets two arguments that are IP address and port.
+#   2. Finds the correct password using the list of typical passwords.
+#   3. Prints the password it found.
+
+
 import itertools
 import socket
 import string

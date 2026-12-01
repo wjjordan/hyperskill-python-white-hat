@@ -9,6 +9,9 @@ files:
     learner_created: false
   - name: tests.py
     learner_created: false
+  - name: data/hyperskill_passwords.txt
+    visible: true
+    learner_created: true
 feedback_link: https://hyperskill.org/projects/80/stages/444/implement#comment
 status: Unchecked
 record: -1
