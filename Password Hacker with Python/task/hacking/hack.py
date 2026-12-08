@@ -29,7 +29,7 @@
 #   6. Finally, your program should print the combination of login and password in JSON format.
 
 
-import datetime
+from datetime import datetime
 import itertools
 import json
 import logging
@@ -55,9 +55,11 @@ def reconnect(hostname, port, old_socket=None):
 def set_logger(file = './log.txt', level=logging.INFO, reset=False):
     mode = 'w' if reset else 'a'
     logging.basicConfig(filename=file, filemode=mode, level=level)
-    dt = datetime.datetime.now()
-    logger.info(f'Started logging at {dt.strftime("%Y-%m-%d %H:%M:%S")}')
 
+
+set_logger(file=LOG_FILE, level=logging.DEBUG, reset=True)
+logger = logging.getLogger(__name__)
+logger.info(f'Started logging at {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}')
 
 hostname = sys.argv[1]
 port = int(sys.argv[2])
@@ -71,8 +73,6 @@ successful_password = None
 dummy_password = 'foo'
 password_length = 0
 request = { 'password': dummy_password }
-set_logger(file=LOG_FILE, level=logging.DEBUG, reset=True)
-logger = logging.getLogger(__name__)
 
 # First, get the admin name
 
@@ -90,10 +90,9 @@ with open(NAMES_FILE, 'r') as f:
         server_socket.send(json.dumps(request).encode())
         response = json.loads(server_socket.recv(BUFFER_SIZE).decode())
         logger.debug(response)
-        if response.result == 'Wrong password!':
+        if response['result'] == 'Wrong password!':
             user_found = True
-            successful_password = password
-        elif response.result == 'Too many attempts':
+        elif response['result'] == 'Too many attempts to connect!':
             too_many_attempts = True
             need_to_connect = True
         if user_found or too_many_attempts:
@@ -103,45 +102,45 @@ with open(NAMES_FILE, 'r') as f:
         print('Admin user is', user_name)
 
 
-
 # Then reuse the password builder from stage 2
-
-
+#
+#
 # Dictionary-based brute force generator
-with open(DICTIONARY_FILE, 'r') as f:
-    while not password_found:
-        if need_to_connect:
-            server_socket = reconnect(hostname, port, server_socket)
-            need_to_connect = False
-
-        while not password_found:
-            candidate = f.readline(BUFFER_SIZE).strip()
-            character_list = []
-            for c in candidate:
-                if c.isalpha():
-                    character_list.append([c.upper(), c.lower()])
-                else:
-                    character_list.append([c])
-            for password_chars in itertools.product(*character_list):
-                password = ''.join(password_chars)
-
-                # Guts of loop stay the same
-                server_socket.send(password.encode())
-                response = server_socket.recv(BUFFER_SIZE).decode()
-                if response == 'Connection success!':
-                    password_found = True
-                    successful_password = password
-                elif response == 'Too many attempts':
-                    too_many_attempts = True
-                    need_to_connect = True
-                if password_found or too_many_attempts:
-                    break
-
-        if password_found or too_many_attempts:
-            break
-
-    if password_found:
-        print(successful_password)
-
-    if server_socket is not None:
-        server_socket.close()
+#with open(DICTIONARY_FILE, 'r') as f:
+#    while not password_found:
+#        if need_to_connect:
+#            server_socket = reconnect(hostname, port, server_socket)
+#            need_to_connect = False
+#
+#        while not password_found:
+#            candidate = f.readline(BUFFER_SIZE).strip()
+#            character_list = []
+#            for c in candidate:
+##                if c.isalpha():
+#                    character_list.append([c.upper(), c.lower()])
+#                else:
+#                    character_list.append([c])
+#            for password_chars in itertools.product(*character_list):
+#                password = ''.join(password_chars)
+#
+#                # Guts of loop stay the same
+#                server_socket.send(password.encode())
+#                response = server_socket.recv(BUFFER_SIZE).decode()
+#                if response == 'Connection success!':
+#                    password_found = True
+#                    successful_password = password
+#                elif response == 'Too many attempts':
+#                    too_many_attempts = True
+#                    need_to_connect = True
+#                if password_found or too_many_attempts:
+#                    break
+#
+#        if password_found or too_many_attempts:
+#            break
+#
+#    if password_found:
+#        print(successful_password)
+#
+#    if server_socket is not None:
+#        server_socket.close()
+##
