@@ -98,10 +98,6 @@ with open(NAMES_FILE, 'r') as f:
         if user_found or too_many_attempts:
             break
 
-    if user_found:
-        print('Admin user is', user_name)
-
-
 # Then reuse the password builder from stage 2
 #
 #
